@@ -20,7 +20,7 @@ jobs:
           - os: windows-latest
             ftlc_asset: ftlc-x64-windows
             ftlc_bin: ftlc-x64-windows.exe
-          - os: macos-14
+          - os: macos-15
             ftlc_asset: ftlc-a64-macos
             ftlc_bin: ftlc-a64-macos
 
