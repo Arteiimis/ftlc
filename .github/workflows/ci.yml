@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            ftlc_asset: ftlc-x64-linux
+            ftlc_bin: ftlc-x64-linux
+          - os: windows-latest
+            ftlc_asset: ftlc-x64-windows
+            ftlc_bin: ftlc-x64-windows.exe
+          - os: macos-14
+            ftlc_asset: ftlc-a64-macos
+            ftlc_bin: ftlc-a64-macos
+
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref }}-${{ matrix.os }}
+      cancel-in-progress: true
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: xmake-io/github-action-setup-xmake@v1
+        with:
+          xmake-version: branch@dev
+
+      - name: Download FTLC
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/ftlc/bin"
+          curl -fsSL -o "$RUNNER_TEMP/ftlc/bin/${{ matrix.ftlc_bin }}" \
+            "https://github.com/rysana-os/ftlc/releases/download/0.5.0/${{ matrix.ftlc_asset }}"
+          chmod +x "$RUNNER_TEMP/ftlc/bin/${{ matrix.ftlc_bin }}"
+          echo "$RUNNER_TEMP/ftlc/bin" >> "$GITHUB_PATH"
+
+      - name: Update package repositories
+        run: xrepo update-repo
+
+      - name: Run regression tests
+        run: xmake lua -vD tests/test.lua
