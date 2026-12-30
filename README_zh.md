@@ -8,7 +8,7 @@ addon 只提供工具链定义，编译器包由 xmake-repo 提供：
 
 ```lua
 add_addons("ftlc 1.0.0")
-add_requires("ftlc 0.5.0", {system = false})
+add_requires("ftlc 0.5.7", {system = false})
 
 target("hello")
     set_kind("binary")

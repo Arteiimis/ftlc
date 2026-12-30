@@ -9,7 +9,7 @@ The addon distributes the toolchain definition. The compiler package is provided
 
 ```lua
 add_addons("ftlc 1.0.0")
-add_requires("ftlc 0.5.0", {system = false})
+add_requires("ftlc 0.5.7", {system = false})
 
 target("hello")
     set_kind("binary")

@@ -43,7 +43,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/ftlc/bin"
           curl -fsSL -o "$RUNNER_TEMP/ftlc/bin/${{ matrix.ftlc_bin }}" \
-            "https://github.com/rysana-os/ftlc/releases/download/0.5.0/${{ matrix.ftlc_asset }}"
+            "https://github.com/rysana-os/ftlc/releases/download/0.5.7/${{ matrix.ftlc_asset }}"
           chmod +x "$RUNNER_TEMP/ftlc/bin/${{ matrix.ftlc_bin }}"
           echo "$RUNNER_TEMP/ftlc/bin" >> "$GITHUB_PATH"
 
