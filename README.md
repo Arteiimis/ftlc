@@ -67,6 +67,16 @@ xmake lua -vD tests/test.lua
 Put an FTLC binary on `PATH` to run the real build tests; otherwise build tests are skipped.
 The test runner installs the addon into a temporary `XMAKE_GLOBALDIR`.
 
+## Package update automation
+
+The `Sync xmake-repo package` workflow runs hourly, waits for the latest stable FTLC release to
+remain unchanged for 6 hours, and keeps a single `auto/ftlc` pull request updated in
+`xmake-io/xmake-repo`. Intermediate unmerged versions are replaced rather than opening extra PRs.
+
+Configure the `XMAKE_REPO_TOKEN` repository secret with a classic PAT that has the `public_repo`
+scope. A manual `workflow_dispatch` run with `force` bypasses the stability window and the
+closed-PR guard; a sync PR closed without merging otherwise blocks automatic runs until resolved.
+
 ## License
 
 Apache-2.0. The toolchain implementation retains its Xmake copyright and license headers.

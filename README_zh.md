@@ -60,6 +60,15 @@ xmake lua -vD tests/test.lua
 
 将 FTLC 二进制放入 `PATH` 后会执行真实构建测试，否则跳过构建测试。测试会在临时的 `XMAKE_GLOBALDIR` 中安装 addon。
 
+## 包更新自动化
+
+`Sync xmake-repo package` workflow 每小时运行一次，等待最新稳定版 FTLC 发布后 6 小时内没有新版本，
+然后在 `xmake-io/xmake-repo` 中维护同一个 `auto/ftlc` PR。未合并的中间版本会被替换，避免堆积多个 PR。
+
+在仓库中配置 `XMAKE_REPO_TOKEN` secret：使用带 `public_repo` 权限的 classic PAT。
+手动触发 `workflow_dispatch` 并启用 `force` 可跳过稳定窗口和已关闭 PR 的保护；否则同步 PR 被关闭且未合并时，
+自动同步会暂停，直到手动处理。
+
 ## 许可证
 
 Apache-2.0，工具链实现保留 Xmake 的版权和许可证声明。

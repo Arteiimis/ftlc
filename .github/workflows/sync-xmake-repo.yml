@@ -1,0 +1,41 @@
+name: Sync xmake-repo package
+
+on:
+  schedule:
+    # GitHub may delay scheduled workflows; the script deduplicates versions.
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Ignore the stability window and closed-PR guard
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-xmake-repo
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Update xmake-repo package
+        env:
+          XMAKE_REPO_TOKEN: ${{ secrets.XMAKE_REPO_TOKEN }}
+          FTLC_SYNC_FORCE: ${{ inputs.force }}
+          FTLC_SYNC_STABLE_MINUTES: 360
+        run: |
+          if [ -z "$XMAKE_REPO_TOKEN" ]; then
+            echo "::notice::XMAKE_REPO_TOKEN secret is not configured; skipping."
+            exit 0
+          fi
+          python3 .github/scripts/sync_xmake_repo.py
